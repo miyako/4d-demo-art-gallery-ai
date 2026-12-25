@@ -1,0 +1,21 @@
+{
+  "bars": [
+    {
+      "id": 1,
+      "name": "Menu Bar #1",
+      "items": [
+        { "link": 32001 }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "link": 32001,
+      "title": "File",
+      "items": [
+        { "title": "Close Window", "shortcutAccel": true, "shortcutKey": "W", "action": "close" },
+        { "title": "Quit", "shortcutAccel": true, "shortcutKey": "Q", "action": "quit" }
+      ]
+    }
+  ]
+}
