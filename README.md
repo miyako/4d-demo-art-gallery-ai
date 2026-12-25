@@ -1,3 +1,89 @@
+# Atelier Seven — Exhibition Wall
+
+> `4d-demo-art-gallery-ai` — a fully automated 4D back-office demo built from a business brief.
+
+A 4D back-office app for a gallery: image-led exhibition wall with live counters, artwork detail and provenance, guarded placement and sale actions, artist statements and a replayable tutorial. Money is held in integer cents, with commission in basis points.
+
+**Challenge commit:** `3da1592` (original application commit before this README was assembled)
+**Brief:** Art gallery: consignment stories
+**Built:** 2026-12-25 on macOS arm64 with 4D 21.3 LTS (build 100719)
+
+## Screenshots
+
+![Atelier Seven exhibition wall in 4D](docs/screenshots/art-gallery-wall.png)
+
+*The Atelier Seven exhibition wall in the real 4D application.*
+
+## Business brief
+
+## 4. Art gallery: consignment stories
+
+A small gallery needs an artwork wall that also tracks consignment and
+sales. Build an image-led exhibition view with provenance, price and
+availability. Consider a curatorial wall with story panels and actions
+that only make sense in the current state.
+
+**Acceptance:** With seeded works, place Low Tide, Station IV and Night
+Orchard in Winter Light, then sell Low Tide at a 30% commission. Artist
+statements reconcile and sold works cannot be sold or placed again; the
+result survives reopening.
+**Defer:** Image upload, payment and tax, authenticity certification.
+**Learning focus:** Image-led records, availability rules and ledger reconciliation.
+
+## How this project was created — fully automated, from brief to 4D app
+
+This application was produced in one autonomous run of the **`create-new-application-from-brief`** challenge. A human organizer selected the brief, fixed the isolated workspace, pinned the skillset commit, supplied the runtime, deadline, evidence destination and (optionally) an image-generation provider. From that point, the agent did the design, coding, schema, sample data, tutorial, validation and evidence without manual code edits.
+
+The run followed the challenge's own contract:
+
+1. **Preflight** — initialize Git, inspect the target 4D runtime, record the skillset commit and the supported 4D version.
+2. **Sketch and design** — summarize the operator and daily pain, sketch two interaction concepts, pick one, and define the smallest valuable end-to-end workflow.
+3. **Build** — create the 4D project (catalog, ORDA data layer, forms, startup method, methods, CSS/SVG), deterministic synthetic sample data, non-destructive startup seeding, and an in-app tutorial.
+4. **Validate** — run syntax diagnostics, schema/form checks, a real whole-project compile, and runtime acceptance/reopen tests. Each gate is recorded separately; static previews are labelled as previews.
+5. **Hand off** — commit source and trial notes, retain sanitized evidence outside the workspace, and report defects, untested paths and limitations honestly.
+
+### Agent and harness
+
+- **Model:** Particle-1 (`freepi/particle`), served by the FreePi provider. One autonomous agent session per brief.
+- **Agent harness:** DeepSeek Harness, FreePi Desktop profile (web GUI session).
+- **Independence:** the challenge agent was the sole designer and developer. No coding or design was delegated to other agents or models. The optional image-only endpoint was the only permitted external model use; **0 image-generation calls were made** — all artwork is original local SVG/form design.
+- **Run date:** 2026-12-25.
+- **Skillset:** `miyako/skills` at commit `449dad8f341018fc8cea612004401faccf2012d1` (branch `miyako-application-brief-skill`).
+
+### Skills referenced
+
+The run was governed by `create-new-application-from-brief` and routed implementation and validation through the canonical 4D skills named in its route table, including:
+
+`create-new-application-from-brief`, `4dproject`, `4dtools`, `4dcomponents`, `4dcatalog`, `4dorda`, `4dstartup`, `4dform`, `4dmethods`, `4dcss`, `polish-ui-pass`, `4dlang`, `4dlsp`, `4dcompile-errors`, `4dcli`, `4dlocalise`, `demo-sample-data`, `demo-data-distribution`, `demo-shareable-repo`.
+
+### Run statistics
+
+Measured from the harness session record for this brief (a single turn):
+
+| Metric | Value |
+|---|---|
+| Total tokens processed | 14,312,028 |
+| — uncached input tokens | 402,614 |
+| — cached input tokens (cache read) | 13,781,248 |
+| — output tokens | 128,166 |
+| Actual working time | 42m 35s (model 29m 25s + tools 13m 11s) |
+| Agent steps | 165 |
+| Agent turns | 1 |
+
+The **actual working time** is the agent's model time plus tool execution time from the harness statistics, not the elapsed wall-clock duration. Token counts include cached prompt reads that dominate long autonomous runs.
+
+### Validation at handoff
+
+- 34 project/form methods passed 4D language-server validation with 0 diagnostics; all six forms schema-valid.
+- Real 4D compiler (arm64 macOS + x86_64 generic) succeeded with 0 errors.
+- Fresh-data `Gallery_SelfTest` 53/53 PASS; a second process reopened the same data file successfully.
+- Full 4D GUI screenshots captured for all six forms.
+- Limits: English-only inline strings, fixed USD formatting, single-user with no DB-level uniqueness constraint, no image upload, no payment/tax/authenticity features, no click-driven UI test.
+
+The application documentation, launch instructions, tutorial, design notes and full validation evidence are preserved in this repository. The original project README follows below.
+
+---
+
 # Atelier Seven — gallery consignment desk
 
 Atelier Seven is a 4D back-office desktop application for an independent gallery. It takes in artist consignments, puts works on an exhibition wall, records sales, and prints an exact commission statement. It is a single-user, offline application built with 4D 21.3 LTS.
