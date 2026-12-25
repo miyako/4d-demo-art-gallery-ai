@@ -1,5 +1,6 @@
 //%attributes = {"invisible":true}
 // Reads the tutorial position from a small file in the data folder.
+#DECLARE() -> $out : Object
 var $state : Object:=New object("step"; 0; "done"; False)
 var $file : 4D.File:=File("/DATA/tutorial.json")
 If ($file.exists)

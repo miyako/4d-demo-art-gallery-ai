@@ -1,7 +1,7 @@
 //%attributes = {"invisible":true}
 #DECLARE($artworkID : Integer) -> $detail : Object
 // Builds the detail panel object for one work, including exact money text.
-$detail:=New object("ID"; 0; "title"; ""; "artist"; ""; "artistLine"; ""; "medium"; ""; "dimensions"; ""; "priceText"; ""; "commissionText"; ""; "statusLabel"; ""; "statusLine"; ""; "provenance"; ""; "placementText"; ""; "saleText"; ""; "canPlace"; False; "canSell"; False; "thumb"; Null)
+$detail:=New object("ID"; 0; "title"; ""; "artist"; ""; "artistLine"; ""; "medium"; ""; "dimensions"; ""; "mediumLine"; ""; "priceText"; ""; "priceLine"; ""; "commissionText"; ""; "commissionLine"; ""; "statusLabel"; ""; "statusLine"; ""; "provenance"; ""; "placementText"; ""; "saleText"; ""; "historyText"; ""; "canPlace"; False; "canSell"; False; "thumb"; Null; "priceCents"; 0; "commissionBps"; 0)
 
 var $artwork : cs.ArtworksEntity:=ds.Artworks.get($artworkID)
 If ($artwork=Null)
@@ -68,8 +68,14 @@ $detail.artist:=$artistName
 $detail.artistLine:=$artistName+" - "+String($artwork.year)
 $detail.medium:=$artwork.medium
 $detail.dimensions:=$artwork.dimensions
-$detail.priceText:="USD "+Gallery_CentsText($artwork.listPriceCents)
+// Display fields for the non-enterable inputs. The short one-line forms are
+// used by the wall list columns; list boxes would otherwise show one field only.
+$detail.priceText:=Gallery_CentsText($artwork.listPriceCents)
 $detail.commissionText:=Gallery_BpsText($artwork.commissionBps)
+$detail.commissionLine:="Gallery commission "+$detail.commissionText
+$detail.mediumLine:=$artwork.medium+"  /  "+$artwork.dimensions
+$detail.priceLine:=$detail.priceText+"  -  "+$detail.statusLabel
+$detail.historyText:=$placementText+Char(13)+$saleText
 $detail.statusLabel:=$statusLabel
 $detail.statusLine:=$statusLine
 $detail.provenance:=$artwork.provenance
@@ -78,4 +84,6 @@ $detail.saleText:=$saleText
 $detail.canPlace:=$canSell
 $detail.canSell:=$canSell
 $detail.thumb:=$pic
+$detail.priceCents:=$artwork.listPriceCents
+$detail.commissionBps:=$artwork.commissionBps
 return $detail

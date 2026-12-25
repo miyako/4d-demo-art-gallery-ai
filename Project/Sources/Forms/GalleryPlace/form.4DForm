@@ -1,0 +1,286 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 700,
+	"windowMinHeight": 560,
+	"windowMaxWidth": 700,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad",
+		"onSelectionChange",
+		"onClick"
+	],
+	"windowTitle": "Place in an exhibition",
+	"destination": "detailScreen",
+	"colorScheme": "light",
+	"width": 700,
+	"height": 560,
+	"method": "method.4dm",
+	"menuBar": "Menu Bar #1",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bgPaper": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 700,
+					"height": 560,
+					"fill": "#F2ECE0",
+					"stroke": "transparent"
+				},
+				"bandTop": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 700,
+					"height": 84,
+					"fill": "#14213C",
+					"stroke": "transparent"
+				},
+				"bandRule": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 84,
+					"width": 700,
+					"height": 3,
+					"fill": "#E3B566",
+					"stroke": "transparent"
+				},
+				"heading": {
+					"type": "text",
+					"left": 28,
+					"top": 14,
+					"width": 500,
+					"height": 28,
+					"text": "PLACE IN AN EXHIBITION",
+					"stroke": "#FDF9F0",
+					"fontFamily": "Georgia",
+					"fontSize": 18,
+					"fontWeight": "bold",
+					"textAlign": "left",
+					"verticalAlign": "top"
+				},
+				"pArtTitle": {
+					"type": "input",
+					"left": 28,
+					"top": 48,
+					"width": 644,
+					"height": 24,
+					"dataSource": "Form.artworkTitle",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"borderStyle": "none",
+					"fill": "#14213C",
+					"stroke": "#BFC7D6",
+					"fontFamily": "Avenir Next",
+					"fontSize": 12,
+					"fontWeight": "normal",
+					"textAlign": "left",
+					"verticalAlign": "top",
+					"multiline": "no"
+				},
+				"lblChoose": {
+					"type": "text",
+					"left": 28,
+					"top": 102,
+					"width": 400,
+					"height": 18,
+					"text": "1. CHOOSE AN EXHIBITION",
+					"stroke": "#6F6757",
+					"fontFamily": "Avenir Next",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"textAlign": "left",
+					"verticalAlign": "top"
+				},
+				"lbExhibitions": {
+					"type": "listbox",
+					"left": 28,
+					"top": 124,
+					"width": 644,
+					"height": 210,
+					"listboxType": "collection",
+					"dataSource": "Form.exhibitions",
+					"currentItemSource": "Form.selected",
+					"selectionMode": "single",
+					"rowHeight": "36px",
+					"verticalAlign": "middle",
+					"resizingMode": "legacy",
+					"showHeaders": true,
+					"showFooters": false,
+					"scrollbarHorizontal": "hidden",
+					"scrollbarVertical": "automatic",
+					"fill": "#FBF8F1",
+					"alternateFill": "#F4EEE2",
+					"stroke": "#DED6C5",
+					"columns": [
+						{
+							"name": "colTitle",
+							"dataSource": "This.title",
+							"width": 248,
+							"minWidth": 248,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrcolTitle",
+								"text": "EXHIBITION",
+								"truncateMode": "none",
+								"stroke": "#6F6757",
+								"fontFamily": "Avenir Next",
+								"fontSize": 10,
+								"fontWeight": "bold"
+							}
+						},
+						{
+							"name": "colDates",
+							"dataSource": "This.datesText",
+							"width": 190,
+							"minWidth": 190,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrcolDates",
+								"text": "DATES",
+								"truncateMode": "none",
+								"stroke": "#6F6757",
+								"fontFamily": "Avenir Next",
+								"fontSize": 10,
+								"fontWeight": "bold"
+							}
+						},
+						{
+							"name": "colPlaced",
+							"dataSource": "This.placedText",
+							"width": 171,
+							"minWidth": 171,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "hdrcolPlaced",
+								"text": "ON THE WALL",
+								"truncateMode": "none",
+								"stroke": "#6F6757",
+								"fontFamily": "Avenir Next",
+								"fontSize": 10,
+								"fontWeight": "bold"
+							}
+						}
+					],
+					"headerHeight": "26px",
+					"events": [
+						"onSelectionChange"
+					]
+				},
+				"lblWall": {
+					"type": "text",
+					"left": 28,
+					"top": 348,
+					"width": 400,
+					"height": 18,
+					"text": "2. NAME THE WALL POSITION",
+					"stroke": "#6F6757",
+					"fontFamily": "Avenir Next",
+					"fontSize": 10,
+					"fontWeight": "bold",
+					"textAlign": "left",
+					"verticalAlign": "top"
+				},
+				"inpWall": {
+					"type": "input",
+					"left": 28,
+					"top": 368,
+					"width": 360,
+					"height": 32,
+					"dataSource": "Form.wallLabel",
+					"dataSourceTypeHint": "text",
+					"multiline": "no",
+					"enterable": true,
+					"borderStyle": "solid",
+					"fill": "#FFFDF8",
+					"stroke": "#232019",
+					"fontFamily": "Avenir Next",
+					"fontSize": 14,
+					"textAlign": "left",
+					"placeholder": "e.g. North wall - 03"
+				},
+				"wallHint": {
+					"type": "text",
+					"left": 404,
+					"top": 368,
+					"width": 268,
+					"height": 42,
+					"text": "Free text printed on the wall label. Leave blank for 'Wall unassigned'.",
+					"stroke": "#6F6757",
+					"fontFamily": "Avenir Next",
+					"fontSize": 11,
+					"fontWeight": "normal",
+					"textAlign": "left",
+					"verticalAlign": "top"
+				},
+				"message": {
+					"type": "input",
+					"left": 28,
+					"top": 420,
+					"width": 644,
+					"height": 52,
+					"dataSource": "Form.message",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"focusable": false,
+					"hideFocusRing": true,
+					"borderStyle": "none",
+					"fill": "#F2ECE0",
+					"stroke": "#B4512F",
+					"fontFamily": "Avenir Next",
+					"fontSize": 12,
+					"fontWeight": "normal",
+					"textAlign": "left",
+					"verticalAlign": "top",
+					"multiline": "yes",
+					"wordwrap": "normal",
+					"scrollbarVertical": "hidden"
+				},
+				"btnCancel": {
+					"type": "button",
+					"left": 28,
+					"top": 500,
+					"width": 130,
+					"height": 34,
+					"text": "Cancel",
+					"style": "flat",
+					"fontFamily": "Avenir Next",
+					"fontSize": 13,
+					"fontWeight": "normal",
+					"stroke": "#14213C",
+					"action": "cancel"
+				},
+				"btnPlaceWork": {
+					"type": "button",
+					"left": 528,
+					"top": 500,
+					"width": 144,
+					"height": 34,
+					"text": "Place work",
+					"style": "regular",
+					"fontFamily": "Avenir Next",
+					"fontSize": 13,
+					"fontWeight": "bold",
+					"stroke": "#FDF9F0",
+					"defaultButton": true
+				}
+			}
+		}
+	]
+}

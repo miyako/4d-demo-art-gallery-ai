@@ -1,5 +1,6 @@
 //%attributes = {"invisible":true}
 // The guided walk-through of the acceptance scenario.
+#DECLARE() -> $out : Collection
 var $steps : Collection:=New collection()
 $steps.push(New object("title"; "A gallery you can operate"; "body"; "Atelier Seven is a consignment desk for an independent gallery. The wall on the left is the real inventory: six sample works, their images, prices, exhibition placements and sales. Every number is recomputed from records, so closing and reopening the application changes nothing."+Char(13)+Char(13)+"The three counters in the header are live: AVAILABLE WORKS (any work with no sale), ON THE WALL (available works hanging in an exhibition) and SOLD."))
 $steps.push(New object("title"; "Hang two works"; "body"; "1. Click Low Tide, Station IV in the wall list."+Char(13)+"2. Press Place in exhibition."+Char(13)+"3. Choose Winter Light, type a label such as North wall - 03, then press Place work."+Char(13)+Char(13)+"Repeat for Night Orchard with the label East wall - 01."+Char(13)+Char(13)+"Placement never removes a work from sale: AVAILABLE WORKS stays at 5 and both works now show ON WALL."))

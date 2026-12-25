@@ -1,5 +1,6 @@
 //%attributes = {"invisible":true}
 // Exhibition choices for the placement form.
+#DECLARE() -> $out : Collection
 var $rows : Collection:=New collection()
 var $exhibitions : cs.ExhibitionsSelection:=ds.Exhibitions.all().orderBy("startDate desc")
 var $exhibition : cs.ExhibitionsEntity

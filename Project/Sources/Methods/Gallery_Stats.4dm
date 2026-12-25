@@ -1,5 +1,6 @@
 //%attributes = {"invisible":true}
 // Counts recomputed from the live records: available = no sale record.
+#DECLARE() -> $out : Object
 var $stats : Object:=New object("availableText"; "0"; "onWallText"; "0"; "soldText"; "0"; "totalText"; "0")
 var $available : Integer:=0
 var $onWall : Integer:=0

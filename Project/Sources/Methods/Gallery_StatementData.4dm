@@ -1,6 +1,7 @@
 //%attributes = {"invisible":true}
 // Builds the commission statement from persisted sales. Nothing is cached:
 // reopening the application recomputes the same numbers from the data file.
+#DECLARE() -> $out : Object
 var $data : Object:=New object("artists"; New collection(); "details"; New object(); "totalGrossText"; "$0.00"; "totalCommissionText"; "$0.00"; "totalProceedsText"; "$0.00"; "totalWorksText"; "0")
 
 var $sales : cs.SalesSelection:=ds.Sales.all().orderBy("saleDate desc")

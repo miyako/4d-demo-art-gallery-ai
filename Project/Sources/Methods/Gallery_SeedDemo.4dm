@@ -2,6 +2,7 @@
 // Inserts the sample gallery inside one transaction. Returns {success; message}.
 // All money is stored as integer cents; commission as integer basis points.
 
+#DECLARE() -> $out : Object
 var $result : Object:=New object("success"; False; "message"; "")
 START TRANSACTION
 var $today : Date:=Current date
