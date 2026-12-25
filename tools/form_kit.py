@@ -118,6 +118,16 @@ def entry(left, top, width, height, source, placeholder="", size=14,
     return o
 
 
+def entry_multi(left, top, width, height, source, placeholder="", size=13,
+                fill="#FFFDF8", events=None):
+    """An editable multi-line input for longer notes such as provenance."""
+    o = entry(left, top, width, height, source, placeholder=placeholder, size=size,
+              fill=fill, events=events)
+    o["multiline"] = "yes"
+    o["scrollbarVertical"] = "automatic"
+    return o
+
+
 def button(left, top, width, height, title, style="flat", default=False,
            action=None, stroke=INK, size=13, weight="normal", sx=None, sy=None):
     o = {"type": "button", "left": left, "top": top, "width": width,

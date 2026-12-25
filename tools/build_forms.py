@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generates the Atelier Seven .4DForm files. Run: python3 tools/build_forms.py
 
-The four forms are a fixed-width, height-resizable desktop layout:
-GalleryWall (the main event), GalleryPlace and GallerySale (modal actions),
-GalleryStatement (the commission report) and GalleryTutorial (the guided tour).
+The six forms are a fixed-width, height-resizable desktop layout:
+GalleryWall (the main event), GalleryPlace, GallerySale and GalleryIntake
+(modal actions), GalleryStatement (the commission report) and GalleryTutorial
+(the guided tour).
 """
 import sys
 import pathlib
@@ -23,15 +24,16 @@ def build_wall():
     o.append(("bandRule", rect(0, 100, 1360, 3, GOLD, sx="grow")))
     o.append(("brandName", text(30, 14, 420, 40, "ATELIER SEVEN", 27, WHITE, "bold", DISPLAY)))
     o.append(("brandSub", text(32, 58, 560, 20, "CONSIGNMENT DESK  /  EXHIBITION WALL", 10, "#BFC7D6", "bold")))
-    o.append(("statAvailable", display(712, 16, 130, 42, "Form.stats.availableText", 30, GOLD,
+    o.append(("statAvailable", display(600, 16, 120, 42, "Form.stats.availableText", 30, GOLD,
                                        "bold", DISPLAY, fill=NAVY)))
-    o.append(("statAvailableLabel", text(714, 60, 160, 18, "AVAILABLE WORKS", 9, "#BFC7D6", "bold")))
-    o.append(("statOnWall", display(862, 16, 120, 42, "Form.stats.onWallText", 30, GOLD,
+    o.append(("statAvailableLabel", text(602, 60, 140, 18, "AVAILABLE WORKS", 9, "#BFC7D6", "bold")))
+    o.append(("statOnWall", display(742, 16, 110, 42, "Form.stats.onWallText", 30, GOLD,
                                     "bold", DISPLAY, fill=NAVY)))
-    o.append(("statOnWallLabel", text(864, 60, 140, 18, "ON THE WALL", 9, "#BFC7D6", "bold")))
-    o.append(("statSold", display(992, 16, 80, 42, "Form.stats.soldText", 30, GOLD,
+    o.append(("statOnWallLabel", text(744, 60, 130, 18, "ON THE WALL", 9, "#BFC7D6", "bold")))
+    o.append(("statSold", display(864, 16, 70, 42, "Form.stats.soldText", 30, GOLD,
                                   "bold", DISPLAY, fill=NAVY)))
-    o.append(("statSoldLabel", text(994, 60, 80, 18, "SOLD", 9, "#BFC7D6", "bold")))
+    o.append(("statSoldLabel", text(866, 60, 70, 18, "SOLD", 9, "#BFC7D6", "bold")))
+    o.append(("btnIntake", button(950, 28, 118, 34, "Add artwork", "toolbar", stroke=WHITE, weight="bold")))
     o.append(("btnTutorial", button(1082, 28, 84, 34, "Tutorial", "toolbar", stroke=WHITE)))
     o.append(("btnStatement", button(1172, 28, 98, 34, "Statement", "toolbar", stroke=WHITE)))
     o.append(("btnQuit", button(1276, 28, 62, 34, "Close", "toolbar", stroke=WHITE)))
@@ -155,6 +157,47 @@ def build_sale():
     return f, o
 
 
+
+def build_intake():
+    f = form("Add an artwork", 760, 640, ["onLoad", "onSelectionChange", "onClick"])
+    o = []
+    o.append(("bgPaper", rect(0, 0, 760, 640, PAPER)))
+    o.append(("bandTop", rect(0, 0, 760, 84, NAVY)))
+    o.append(("bandRule", rect(0, 84, 760, 3, GOLD)))
+    o.append(("heading", text(28, 14, 600, 28, "TAKE IN AN ARTWORK", 18, WHITE, "bold", DISPLAY)))
+    o.append(("sub", text(28, 48, 700, 22, "A new consignment becomes available on the wall the moment it is saved.", 11, "#BFC7D6")))
+    o.append(("lblTitle", text(28, 102, 500, 18, "TITLE", 10, MUTED, "bold")))
+    o.append(("inpTitle", entry(28, 122, 500, 32, "Form.title", placeholder="e.g. Harbour Study", events=["onDataChange"])))
+    o.append(("lblYear", text(544, 102, 120, 18, "YEAR", 10, MUTED, "bold")))
+    o.append(("inpYear", entry(544, 122, 188, 32, "Form.year", placeholder="2026")))
+    o.append(("lblMedium", text(28, 164, 320, 18, "MEDIUM", 10, MUTED, "bold")))
+    o.append(("inpMedium", entry(28, 184, 320, 32, "Form.medium", placeholder="e.g. Ink and wash on paper")))
+    o.append(("lblDims", text(364, 164, 200, 18, "DIMENSIONS", 10, MUTED, "bold")))
+    o.append(("inpDims", entry(364, 184, 172, 32, "Form.dimensions", placeholder="e.g. 40 x 50 cm")))
+    o.append(("lblPrice", text(552, 164, 180, 18, "LIST PRICE (USD)", 10, MUTED, "bold")))
+    o.append(("inpPrice", entry(552, 184, 180, 32, "Form.priceText", placeholder="0.00", events=["onDataChange"])))
+    o.append(("lblComm", text(28, 226, 260, 18, "GALLERY COMMISSION (%)", 10, MUTED, "bold")))
+    o.append(("inpComm", entry(28, 246, 120, 32, "Form.commissionText", placeholder="30")))
+    o.append(("commHint", text(164, 246, 250, 34, "30 means 30%. Rounded half-up to the cent at sale time.", 10, MUTED)))
+    o.append(("artistLabel", text(28, 296, 300, 18, "CHOOSE THE ARTIST", 10, MUTED, "bold")))
+    acols = [
+        column("colName", "This.name", 256, "ARTIST"),
+        column("colCountry", "This.country", 196, "COUNTRY"),
+        column("colWorks", "This.worksText", 228, "ON FILE"),
+    ]
+    o.append(("lbArtists", listbox(28, 316, 704, 104, "Form.artists", "Form.selected", acols,
+                                   row_height="30px", events=["onSelectionChange"])))
+    o.append(("lblProv", text(28, 436, 500, 18, "PROVENANCE / CONSIGNMENT NOTE", 10, MUTED, "bold")))
+    o.append(("inpProv", entry_multi(28, 456, 704, 58, "Form.provenance",
+                                     placeholder="e.g. Consigned directly by the artist, December 2026.")))
+    o.append(("message", display(28, 522, 704, 40, "Form.message", 12, ACCENT, "normal",
+                                 multiline="yes", wrap=True, fill=PAPER)))
+    o.append(("btnCancel", button(28, 580, 130, 34, "Cancel", "flat", action="cancel", stroke=NAVY)))
+    o.append(("btnAdd", button(588, 580, 144, 34, "Add artwork", "regular", default=True,
+                               stroke=WHITE, weight="bold")))
+    return f, o
+
+
 def build_statement():
     f = form("Atelier Seven - Commission Statement", 1000, 640,
              ["onLoad", "onSelectionChange", "onClick"])
@@ -230,7 +273,8 @@ def build_tutorial():
 
 if __name__ == "__main__":
     for name, builder in (("GalleryWall", build_wall), ("GalleryPlace", build_place),
-                          ("GallerySale", build_sale), ("GalleryStatement", build_statement),
+                          ("GallerySale", build_sale), ("GalleryIntake", build_intake),
+                          ("GalleryStatement", build_statement),
                           ("GalleryTutorial", build_tutorial)):
         f, o = builder()
         add(f, o)

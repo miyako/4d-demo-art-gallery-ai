@@ -20,6 +20,16 @@ Case of
 	: ($event.code=On Clicked)
 		var $object : Text:=String($event.objectName)
 		Case of
+			: ($object="btnIntake")
+				var $intake : Object:=New object("success"; False; "message"; ""; "artworkID"; 0)
+				$win:=Open form window("GalleryIntake"; Movable dialog box)
+				SET WINDOW RECT(340; 180; 1100; 820)
+				DIALOG("GalleryIntake"; $intake)
+				CLOSE WINDOW
+				If (Bool($intake.success))
+					Gallery_W_Reload(Num($intake.artworkID); String($intake.message))
+				End if
+
 			: ($object="btnPlace")
 				If ((Form.detail#Null) & (Form.detail.canPlace))
 					var $artworkID : Integer:=Num(Form.detail.ID)

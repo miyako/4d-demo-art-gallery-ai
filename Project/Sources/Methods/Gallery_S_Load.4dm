@@ -11,7 +11,7 @@ Form.asOf:="As of "+Gallery_DateText(Current date)
 Form.selected:=Null
 Form.sales:=New collection()
 If (Form.rows.length>0)
-	Form.selected:=Form.rows[1]
+	Form.selected:=Form.rows[0]
 	Form.sales:=Form.data.details[String(Form.selected.ID)]
 	Try
 		LISTBOX SELECT ROW(*; "lbArtists"; 1; lk replace selection)
